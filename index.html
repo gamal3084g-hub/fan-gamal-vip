@@ -6,7 +6,7 @@
   <meta name="description" content="أكاديمية بايثون عربية كاملة من الأساسيات إلى مشروعك الأول المستقل.">
   <meta name="theme-color" content="#08111f">
   <title>PythonPath | تعليم بايثون كامل</title>
-  <link rel="stylesheet" href="static/app.css">
+  <link rel="stylesheet" href="app.css">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
@@ -28,116 +28,10 @@
     </div>
   </aside>
 
+
   <main class="main" id="home">
     <header class="topbar">
       <button class="mobile-menu" id="menuButton" type="button" aria-label="القائمة">☰</button>
       <div class="search-wrap">
         <span>⌕</span>
         <input id="searchInput" type="search" data-i18n-placeholder="search" placeholder="ابحث عن درس أو مفهوم…" autocomplete="off">
-        <kbd>Ctrl K</kbd>
-      </div>
-      <div class="top-actions">
-        <span class="streak"><b>🔥</b><strong id="streakValue">0</strong><small data-i18n="streak">يوم تعلم</small></span>
-        <button class="icon-button" id="searchButton" type="button" aria-label="بحث">⌕</button>
-      </div>
-    </header>
-
-    <div class="content">
-      <section class="welcome">
-        <div>
-          <span class="eyebrow" data-i18n="welcomeEyebrow">مسار بايثون المتكامل</span>
-          <h1 data-i18n="welcomeTitle">تعلم بايثون وتفهمه، لا تحفظه.</h1>
-          <p data-i18n="welcomeDesc">خطة واضحة من الصفر إلى مشروع حقيقي. كل درس يشرح الفكرة، الكود، الناتج، الخطأ الشائع، وتمرينًا تطبيقيًا.</p>
-        </div>
-        <div class="progress-ring" aria-label="نسبة التقدم">
-          <svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="35"></circle><circle id="ringProgress" cx="42" cy="42" r="35"></circle></svg>
-          <strong id="overallPercent">0%</strong>
-        </div>
-      </section>
-
-      <section class="continue-card" id="lesson">
-        <div class="continue-copy">
-          <span class="section-kicker" data-i18n="continue">تابع مكانك</span>
-          <h2 id="continueTitle">تعرف على بايثون</h2>
-          <p id="continueDescription">افهم كيف تعمل البرامج ولماذا نتواصل مع الحاسوب بهذا النمط.</p>
-          <button class="primary-button" id="continueButton" type="button"><span data-i18n="continueButton">متابعة الدرس</span><b>←</b></button>
-        </div>
-        <div class="mini-code" dir="ltr">
-          <div class="code-bar"><i></i><i></i><i></i><span>hello.py</span></div>
-          <pre><span class="pink">def</span> <span class="yellow">hello</span>(name):
-    <span class="pink">return</span> <span class="green">f"مرحبًا {name}"</span>
-
-<span class="cyan">print</span>(hello(<span class="green">"أنت"</span>))</pre>
-        </div>
-      </section>
-
-      <section class="section-block" id="roadmap">
-        <div class="section-heading">
-          <div><span class="section-kicker">01</span><h2 data-i18n="roadmapTitle">خريطة التعلم</h2></div>
-          <span id="lessonCount">30 درسًا</span>
-        </div>
-        <div class="roadmap" id="roadmapGrid"></div>
-      </section>
-
-      <section class="learning-grid" id="workspace">
-        <article class="lesson-panel">
-          <div class="lesson-header">
-            <div><span id="lessonPhase">الوحدة 01</span><h2 id="lessonTitle">تعرف على بايثون</h2></div>
-            <div class="lesson-tools"><button id="resetCode" type="button" title="إعادة">↺</button><button id="copyCode" type="button" title="نسخ">⧉</button></div>
-          </div>
-          <div class="lesson-body">
-            <p class="lesson-intro" id="lessonIntro"></p>
-            <div class="concept-grid">
-              <section><span data-i18n="concept">الفكرة ببساطة</span><p id="lessonConcept"></p></section>
-              <section><span data-i18n="why">لماذا ندرسها؟</span><p id="lessonWhy"></p></section>
-            </div>
-            <div class="line-explanation" id="lineExplanation"></div>
-            <div class="code-workspace">
-              <div class="editor-pane">
-                <div class="pane-title"><span data-i18n="editor">المحرر</span><small id="fileName">main.py</small></div>
-                <textarea id="codeEditor" spellcheck="false" aria-label="محرر بايثون"></textarea>
-              </div>
-              <div class="output-pane">
-                <div class="pane-title"><span data-i18n="output">الناتج</span><small>Python 3</small></div>
-                <pre id="codeOutput" data-i18n-output="ready">جاهز للتشغيل…</pre>
-              </div>
-            </div>
-            <div class="lesson-actions">
-              <button class="secondary-button" id="quizButton" type="button" data-i18n="test">اختبر فهمك</button>
-              <button class="run-button" id="runButton" type="button"><span data-i18n="run">تشغيل</span><b>▶</b></button>
-              <button class="complete-button" id="completeButton" type="button" data-i18n="complete">إكمال الدرس</button>
-            </div>
-            <div class="quiz" id="quizPanel">
-              <div class="quiz-top"><span data-i18n="quickCheck">تحقق سريع</span><b id="quizScore"></b></div>
-              <h3 id="quizQuestion"></h3>
-              <div class="quiz-options" id="quizOptions"></div>
-            </div>
-          </div>
-        </article>
-
-        <aside class="lesson-list-card">
-          <div class="list-heading"><b data-i18n="lessons">الدروس</b><span id="completedCount">0 / 30</span></div>
-          <div class="lesson-list" id="lessonList"></div>
-        </aside>
-      </section>
-
-      <section class="section-block" id="project">
-        <div class="section-heading">
-          <div><span class="section-kicker">FINAL PROJECT</span><h2 data-i18n="projectTitle">مشروعك النهائي</h2></div>
-        </div>
-        <article class="project-card">
-          <div>
-            <span class="project-label" data-i18n="projectLabel">تطبيق طرفية كامل</span>
-            <h2 data-i18n="projectName">نظام إدارة مهام ذكي</h2>
-            <p data-i18n="projectDesc">تطبيق يحفظ المهام، يعدلها، يحولها إلى مكتملة، يفرزها، ويحفظها في ملف JSON. ستبني كل ميزة بنفسك وتفهم سبب كل سطر.</p>
-            <div class="project-tags"><span>Functions</span><span>Lists</span><span>Dicts</span><span>Files</span><span>Exceptions</span><span>Classes</span></div>
-          </div>
-          <button class="primary-button" id="openProject" type="button"><span data-i18n="openProject">بدء المشروع</span><b>←</b></button>
-        </article>
-      </section>
-    </div>
-  </main>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="static/app.js"></script>
-</body>
-</html>
