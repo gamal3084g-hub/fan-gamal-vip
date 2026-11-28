@@ -178,6 +178,10 @@ $("#languageButton").onclick=()=>{
 
 if($("#menuButton")) $("#menuButton").onclick=()=>$("#sidebar").classList.toggle("open");
 if($("#sidebarToggle")) $("#sidebarToggle").onclick=()=>{
+  if(window.innerWidth<=760){
+    $("#sidebar").classList.remove("open");
+    return;
+  }
   document.body.classList.toggle("sidebar-collapsed");
   const collapsed=document.body.classList.contains("sidebar-collapsed");
   localStorage.setItem("pythonPathSidebar",collapsed?"collapsed":"expanded");
