@@ -345,6 +345,89 @@ $("#themeToggle").addEventListener("click", () => {
   showToast(`تم تفعيل هوية ${names[nextIndex]}.`);
 });
 
+const languageTranslations = {
+  ar: {
+    brand: "مِرْسم بايثون",
+    tagline: "تعلم يصنعه الفهم",
+    learn: "ابدأ التعلم",
+    paths: "استكشف المسارات",
+    eyebrow: "تعلم البرمجة من الصفر",
+    title: "افهم بايثون من جذوره",
+    desc: "ليس حفظًا لسطور الكود. رحلة مترابطة تشرح المعنى، وتُريك الأثر، وتطلب منك أن تطبق كل فكرة حتى تصبح قادرًا على بناء مشروعك بالكامل.",
+    choose: "اختر مسارك التعليمي",
+    course: "رحلة بايثون الكاملة",
+    courseDesc: "اقرأ الشرح، عدّل الكود، شغّل النتيجة، واختبر معلوماتك في كل درس.",
+    resources: "مصادر تساعدك على الاستمرار",
+    faq: "كل ما تحتاجه للبدء",
+    rights: "الحقوق والشروط",
+    start: "ابدأ الرحلة",
+    footer: "تعلم البرمجة بوضوح"
+  },
+  en: {
+    brand: "Python Atelier",
+    tagline: "Learning built by understanding",
+    learn: "Start learning",
+    paths: "Explore paths",
+    eyebrow: "Learn programming from zero",
+    title: "Understand Python from its roots",
+    desc: "This is not about memorizing lines of code. It is a connected journey that explains meaning, shows results, and asks you to practice every idea until you can build your own complete project.",
+    choose: "Choose your learning path",
+    course: "The complete Python journey",
+    courseDesc: "Read the explanation, edit the code, run the result, and test your understanding in every lesson.",
+    resources: "Resources that help you continue",
+    faq: "Everything you need to begin",
+    rights: "Rights and terms",
+    start: "Start the journey",
+    footer: "Learn programming with clarity"
+  }
+};
+
+let languageMode = localStorage.getItem("pythonLanguage") || "ar";
+
+function setLanguage(mode) {
+  languageMode = mode;
+  localStorage.setItem("pythonLanguage", mode);
+  const ar = languageTranslations.ar;
+  const en = languageTranslations.en;
+  const combine = (a, b) => mode === "both" ? `${a} | ${b}` : mode === "en" ? b : a;
+  document.documentElement.lang = mode === "en" ? "en" : "ar";
+  document.documentElement.dir = mode === "en" ? "ltr" : "rtl";
+  const brand = document.querySelector(".brand > span:last-child");
+  if (brand) brand.firstChild.nodeValue = combine(ar.brand, en.brand);
+  const tagline = document.querySelector(".brand small");
+  if (tagline) tagline.textContent = combine(ar.tagline, en.tagline);
+  const heroTitle = document.querySelector(".hero h1");
+  if (heroTitle) heroTitle.innerHTML = mode === "both"
+    ? `${ar.title} <span class="gradient-text">${en.title}</span>`
+    : `${combine(ar.title, en.title)}${mode === "en" ? "" : ""}`;
+  const heroDesc = document.querySelector(".hero-desc");
+  if (heroDesc) heroDesc.textContent = combine(ar.desc, en.desc);
+  const eyebrow = document.querySelector(".hero .eyebrow");
+  if (eyebrow) eyebrow.lastChild.textContent = combine(ar.eyebrow, en.eyebrow);
+  const actionButtons = document.querySelectorAll(".hero-actions .btn");
+  if (actionButtons[0]) actionButtons[0].firstChild.textContent = combine(ar.learn, en.learn) + " ";
+  if (actionButtons[1]) actionButtons[1].textContent = combine(ar.paths, en.paths);
+  document.querySelectorAll(".section-head h2").forEach((heading) => {
+    const text = heading.textContent;
+    if (text.includes("مسارك") || text.includes("learning")) heading.textContent = combine(ar.choose, en.choose);
+    if (text.includes("بايثون الكاملة") || text.includes("Python journey")) heading.textContent = combine(ar.course, en.course);
+    if (text.includes("مصادر") || text.includes("Resources")) heading.textContent = combine(ar.resources, en.resources);
+  });
+  const ctaTitle = document.querySelector(".cta h2");
+  if (ctaTitle) ctaTitle.textContent = mode === "both" ? "جاهز لبناء مشروعك؟ | Ready to build?" : mode === "en" ? "Ready to build your first project?" : "جاهز لبناء مشروعك؟";
+  const ctaLink = document.querySelector(".cta .btn");
+  if (ctaLink) ctaLink.textContent = combine(ar.start, en.start);
+  $("#languageToggle").textContent = mode === "ar" ? "ع" : mode === "en" ? "EN" : "ع/EN";
+  $("#languageToggle").setAttribute("aria-label", mode === "ar" ? "التبديل إلى الإنجليزية" : mode === "en" ? "التبديل إلى لغتين" : "التبديل إلى العربية");
+}
+
+$("#languageToggle").addEventListener("click", () => {
+  const modes = ["ar", "en", "both"];
+  languageMode = modes[(modes.indexOf(languageMode) + 1) % modes.length];
+  setLanguage(languageMode);
+  showToast(languageMode === "both" ? "تم تفعيل العربية والإنجليزية." : languageMode === "en" ? "English is now active." : "تم تفعيل العربية.");
+});
+
 $("#menuToggle").addEventListener("click", () => $("#navLinks").classList.toggle("open"));
 
 $$(".faq-button").forEach(button => button.addEventListener("click", () => {
@@ -368,5 +451,6 @@ $("#searchButton").addEventListener("click", () => {
 
 const savedTheme = localStorage.getItem("pythonTheme");
 if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+setLanguage(languageMode);
 renderLessons();
 renderLesson();

@@ -128,6 +128,7 @@ button, input, textarea { font: inherit; }
 }
 .icon-btn:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .icon-btn svg { width: 17px; height: 17px; }
+.language-btn { font-size: 12px; font-weight: 900; direction: ltr; }
 .menu-btn { display: none; }
 
 .hero {
