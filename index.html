@@ -47,3 +47,12 @@
 
   <main id="top" class="container">
     <script src="python-academy.js"></script>
+<script>
+(function(){
+const names=['تعرف على بايثون','المتغيرات وأنواع البيانات','عمليات الحساب والمقارنة','الشروط واتخاذ القرار','الحلقات التكرارية','القوائم والمجموعات','القواميس','الدوال','المعاملات والوحدات','التعامل مع الملفات','معالجة الأخطاء','السلاسل النصية','مدخلات المستخدم والتحويل','Tuple وSet','البرمجة كائنية التوجه','مشروعك الكامل: مدير المهام'];
+const list=document.getElementById('lessonList'); if(list){list.innerHTML=names.map((n,i)=>'<button class="lesson-item" data-i="'+i+'"><span class="lesson-num">'+String(i+1).padStart(2,'0')+'</span><span class="lesson-name">'+n+'</span><span class="lesson-status">○</span></button>').join('');}
+const lang=document.getElementById('languageToggle'); const modes=['ar','en','both']; let lm=localStorage.getItem('mirsm-lang')||'ar'; const apply=()=>{document.documentElement.lang=lm==='en'?'en':'ar';document.documentElement.dir=lm==='en'?'ltr':'rtl';if(lang)lang.textContent=lm==='ar'?'ع':lm==='en'?'EN':'ع/EN';}; apply(); if(lang)lang.onclick=()=>{lm=modes[(modes.indexOf(lm)+1)%3];localStorage.setItem('mirsm-lang',lm);apply();};
+const theme=document.getElementById('themeToggle'); if(theme){let themes=['','dark','ink','rose','blue'];theme.onclick=()=>{let cur=document.documentElement.dataset.theme||'';let i=(themes.indexOf(cur)+1)%themes.length;if(themes[i])document.documentElement.dataset.theme=themes[i];else document.documentElement.removeAttribute('data-theme');};}
+if(list)list.onclick=e=>{const item=e.target.closest('.lesson-item');if(!item)return;list.querySelectorAll('.lesson-item').forEach(x=>x.classList.remove('active'));item.classList.add('active');const title=document.getElementById('lessonTitle');if(title)title.textContent=names[Number(item.dataset.i)];};
+})();
+</script>
