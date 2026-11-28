@@ -176,7 +176,13 @@ $("#languageButton").onclick=()=>{
   showToast(language==="ar"?"تم تفعيل العربية":"English enabled");
 };
 
-$("#menuButton").onclick=()=>$("#sidebar").classList.toggle("open");
+if($("#menuButton")) $("#menuButton").onclick=()=>$("#sidebar").classList.toggle("open");
+if($("#sidebarToggle")) $("#sidebarToggle").onclick=()=>{
+  document.body.classList.toggle("sidebar-collapsed");
+  const collapsed=document.body.classList.contains("sidebar-collapsed");
+  localStorage.setItem("pythonPathSidebar",collapsed?"collapsed":"expanded");
+  $("#sidebarToggle").setAttribute("aria-label",collapsed?"فتح القائمة الجانبية":"طي القائمة الجانبية");
+};
 $("#searchInput").oninput=()=>{
   const query=$("#searchInput").value.trim();
   $$(".lesson-item").forEach(item=>{item.style.display=!query||item.textContent.includes(query)?"grid":"none"});
@@ -186,6 +192,10 @@ document.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&e
 
 const savedTheme=localStorage.getItem("pythonPathTheme");
 if(savedTheme){document.documentElement.dataset.theme=savedTheme;$("#themeName").textContent=themeNames[themeOrder.indexOf(savedTheme)]||savedTheme;}
+if(localStorage.getItem("pythonPathSidebar")==="collapsed"){
+  document.body.classList.add("sidebar-collapsed");
+  $("#sidebarToggle").setAttribute("aria-label","فتح القائمة الجانبية");
+}
 renderRoadmap();
 renderLessons();
 renderLesson();
